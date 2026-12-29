@@ -51,7 +51,37 @@ Decide how Huddle works as a whole: how one central Claude agent (the host) runs
 | 27 | **The host logs:** every question, answer, hand-on and collision (who, when, which feature; a readable activity log for the owner); every client command (what, on whose machine, who approved it, exit code, trimmed output); Claude usage per session (tokens, cost). Dropped: full Claude transcripts | Recommended and chosen by the user | 2026-12-29 |
 
 ## Use cases and flows
-To be discussed.
+*Drafted from the decisions on 2026-12-29, for review.*
+
+**Joining.** The owner creates an invite on the host (in their client) → the developer installs Tailscale and joins the network, installs the client, and enters the invite → the client stores its token → the developer is listed with the developer role.
+
+**Answering a batch (happy path).** A developer clicks *Get next question batch* → the host picks a batch for them (routing, decision 13): up to about 4 related questions from one topic, each with options, the recommended one first, and Other → the developer answers → *Submit* or *Submit and get next batch* → the host stores the answers (who, when) → the lead writes the decisions into the codebase's docs in the host's clone and pushes them → questions that waited on these answers become available.
+
+**Away.** A delivered batch isn't answered within the codebase's timer (default 1 hour) → its questions go back to routing and to someone else, together with their context: related earlier questions and answers, who gave them, the relevant doc parts (decision 16).
+
+**Collision.** An answer contradicts an earlier one → the lead shows each person the other's answer and asks them to agree → agreed: recorded; not agreed: the owner decides; recorded either way (decision 9).
+
+**Building.** The lead (or a worker it started) writes code on the host, in the host's clone → builds and tests go into the host's queue and run one at a time → the result goes back to the lead.
+
+**Trying it on a client.** The lead asks a developer's client which commit it has → if needed, the client fetches the right commit from the host (read-only) → the lead sends a command, e.g. `gradlew runClient` → the client shows it, and the developer approves it (or it's on their allow-list) or declines it → the client runs it and sends back the exit code, trimmed output, logs or screenshots → the developer answers the lead's follow-up questions ("did it work?").
+
+**Errors and stops.**
+- The host is off → clients show "host offline"; work stops (decision 15).
+- Claude usage limit → the host pauses; clients show "host paused: usage limit"; the owner gets the reason; nothing half-done is pushed (decision 25).
+- A command is declined → the lead is told and asks why, or chooses another way.
+- A client disconnects mid-command → the lead is told; when the client is back, the host asks it what state it's in (decision 22).
+
+## Domain (draft)
+- **Host:** one per codebase; the owner's machine; runs the lead, the workers, the store, the build queue and a read-only git server; the only one that pushes and the only one that talks to Claude.
+- **Client:** a terminal app on a developer's machine; identified by its invite token; shows batches, approves and runs commands, fetches code read-only.
+- **Developer:** a person with a role, **owner** or **developer**. One owner per host.
+- **Lead:** the coordinating Claude session; decides what to ask whom and starts workers. **Worker:** a Claude session the lead starts for a task (e.g. building a feature).
+- **Question:** belongs to one topic (feature); options with a recommendation; may **depend on** earlier answers. States: *open → assigned (delivered in a batch) → answered*, or *assigned → handed on → assigned* when the timer runs out; *answered → in collision → settled*.
+- **Batch:** up to about 4 related questions from one topic, delivered only when a developer asks for one.
+- **Answer:** who, when, the chosen option or text; written into the docs as a decision by the lead.
+- **Command:** a request to run something on one client. States: *sent → approved / declined → running → done (exit code, output)*, or *lost* if the client disconnects.
+- **Build job:** waits in the host's queue and runs one at a time.
+- **Invariants:** only the host pushes; clients never change the codebase; nothing runs on a client without its developer's approval or allow-list; every answer records who gave it; the host never relies on stored client state.
 
 ## Domain
 To be discussed. First concepts: host, client, developer, question, answer, question dependency, batch, command and result.
