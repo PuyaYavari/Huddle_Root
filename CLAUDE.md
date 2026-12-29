@@ -13,7 +13,7 @@ Built to be reusable, and maybe shared publicly later. **First user: PuyaCraft**
 | Folder | What | Stack | Details |
 |---|---|---|---|
 | `host/` | The central agent: Claude, question tracking and dependencies, the record, commands to clients | TypeScript / Node, Claude Agent SDK (intended) | `host/CLAUDE.md` |
-| `client/` | What each developer runs: questions and answers, runs the host's commands | TypeScript / Node CLI (intended) | `client/CLAUDE.md` |
+| `client/` | What each developer runs: questions and answers, runs the host's commands | Electron desktop app (TypeScript, React), Windows installer served by the host | `client/CLAUDE.md` |
 
 ## Architecture
 One host per codebase; any number of clients connect to it. Only the host talks to Claude. Everything else is decided feature by feature, starting with feature 0001.
