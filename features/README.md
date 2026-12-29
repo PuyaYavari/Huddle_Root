@@ -15,11 +15,10 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.
 
 ### Agreed, in this order
-1. host 0002 Store and routing, with client 0002 Question UI.
-2. host 0003 Lead and workers.
-3. host 0004 Git, builds and commands, with client 0003 Command runner.
+1. host 0003 Lead and workers (replaces the stand-in lead console).
+2. host 0004 Git, builds and commands, with client 0003 Command runner.
 
-(host 0001 + client 0001 are Done, 2026-12-29.)
+(host 0001 + client 0001 and host 0002 + client 0002 are Done, 2026-12-29.)
 
 ### Not scheduled yet (no order decided)
 | Item | Belongs to | Notes |
