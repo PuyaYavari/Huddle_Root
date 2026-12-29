@@ -9,13 +9,16 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 ## Features
 | # | Feature | Status | Started | Projects |
 |---|---|---|---|---|
-| 0001 | [Core design](0001-core-design/README.md) | Discussing | 2026-12-29 | host, client |
+| 0001 | [Core design](0001-core-design/README.md) | Agreed | 2026-12-29 | host, client |
 
 ## Plan
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.
 
 ### Agreed, in this order
-*Nothing yet.*
+1. **host 0001 Connection and protocol** with **client 0001 Connection and identity** (discussed together: the protocol both sides share).
+2. host 0002 Store and routing, with client 0002 Question UI.
+3. host 0003 Lead and workers.
+4. host 0004 Git, builds and commands, with client 0003 Command runner.
 
 ### Not scheduled yet (no order decided)
 | Item | Belongs to | Notes |
