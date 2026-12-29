@@ -1,6 +1,6 @@
 # 0001 Core design
 
-**Status:** In progress (building since 2026-12-29; agreed 2026-12-29) · **Projects:** host, client
+**Status:** Done (2026-12-29; agreed 2026-12-29) · **Projects:** host, client
 
 ## Goal
 Decide how Huddle works as a whole: how one central Claude agent (the host) runs a discussion-first development process for several developers at once, how developers connect and take part (clients), and how the host keeps answers from colliding.
@@ -108,10 +108,10 @@ To be decided (the host will need to store questions, answers, dependencies and 
 | host | [0001 Connection and protocol](../../host/features/0001-connection-and-protocol/README.md) | Done |
 | host | [0002 Store and routing](../../host/features/0002-store-and-routing/README.md) | Done |
 | host | [0003 Lead and workers](../../host/features/0003-lead-and-workers/README.md) | Done |
-| host | [0004 Git, builds and commands](../../host/features/0004-git-builds-and-commands/README.md) | In progress |
+| host | [0004 Git, builds and commands](../../host/features/0004-git-builds-and-commands/README.md) | Done |
 | client | [0001 Connection and identity](../../client/features/0001-connection-and-identity/README.md) | Done |
 | client | [0002 Question UI](../../client/features/0002-question-ui/README.md) | Done |
-| client | [0003 Command runner](../../client/features/0003-command-runner/README.md) | In progress |
+| client | [0003 Command runner](../../client/features/0003-command-runner/README.md) | Done |
 
 ## Future
 - PuyaCraft as the first user; maybe public later.

@@ -9,17 +9,16 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 ## Features
 | # | Feature | Status | Started | Projects |
 |---|---|---|---|---|
-| 0001 | [Core design](0001-core-design/README.md) | In progress | 2026-12-29 | host, client |
+| 0001 | [Core design](0001-core-design/README.md) | Done | 2026-12-29 | host, client |
 
 ## Plan
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.
 
 ### Agreed, in this order
-1. host 0004 Git, builds and commands, with client 0003 Command runner (also builds host 0003's `queue_build`, `client_command` and recommended-change tools).
+1. First real use on PuyaCraft with the Claude lead (`--lead`).
 
-(host 0001 + client 0001, host 0002 + client 0002 and host 0003 are Done, 2026-12-29.)
+(All of product feature 0001 is Done, 2026-12-29: host 0001–0004, client 0001–0003. Adrian ran `run-game` from his own PC, also the first join from a second computer.)
 
 ### Not scheduled yet (no order decided)
 | Item | Belongs to | Notes |
 |---|---|---|
-| Try joining from a second computer over Tailscale | host 0001, client 0001 | The live try on 2026-12-29 ran both clients on the host PC. Do it when someone installs the client on another machine (needs Node 24+, Tailscale on the same network, both repos built). |
