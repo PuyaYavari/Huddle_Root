@@ -107,7 +107,7 @@ To be decided (the host will need to store questions, answers, dependencies and 
 |---|---|---|
 | host | [0001 Connection and protocol](../../host/features/0001-connection-and-protocol/README.md) | Done |
 | host | [0002 Store and routing](../../host/features/0002-store-and-routing/README.md) | Done |
-| host | [0003 Lead and workers](../../host/features/0003-lead-and-workers/README.md) | In progress |
+| host | [0003 Lead and workers](../../host/features/0003-lead-and-workers/README.md) | Done |
 | host | [0004 Git, builds and commands](../../host/features/0004-git-builds-and-commands/README.md) | Agreed |
 | client | [0001 Connection and identity](../../client/features/0001-connection-and-identity/README.md) | Done |
 | client | [0002 Question UI](../../client/features/0002-question-ui/README.md) | Done |
