@@ -13,7 +13,11 @@ Decide how Huddle works as a whole: how one central Claude agent (the host) runs
 - Collisions to prevent: two people discussing the same feature; shared docs changed from two sides; a session working from stale docs; the same question asked twice.
 
 ## Non-goals (for now)
-- To be discussed.
+- **Offline work:** when the host is off, work stops (decision 15).
+- **Clients changing the codebase:** clients never edit, commit, build for release or push (decision 18).
+- **A viewer role** (decision 17).
+- **Web or VS Code clients:** the terminal client comes first (decision 10).
+- **Being public:** private for now; publishing needs the billing question settled (decision 26) and a license.
 
 ## Decisions
 | # | Decision | Why | Date |
@@ -21,6 +25,30 @@ Decide how Huddle works as a whole: how one central Claude agent (the host) runs
 | 1 | A central agent with clients, not a git-only scheme (discussion claims and question ids in the docs) | The user's choice; the agent should know who answered what and how questions connect | 2026-12-29 |
 | 2 | Only the host talks to Claude; clients need no Claude account | The user doesn't want clients to need a subscription | 2026-12-29 |
 | 3 | Unrelated questions of one feature can go to different people in parallel | The user: people can share a feature as long as their decisions don't collide | 2026-12-29 |
+| 4 | **A lead Claude session plus worker sessions.** The lead coordinates (who to ask, what next) and starts workers, e.g. for building. Dropped: one long session (serial, gets compacted); separate sessions coordinated only by host code | The user's choice; reason not recorded | 2026-12-29 |
+| 5 | **Client commands cover:** trying things on the developer's machine (start the game, logs, screenshots) and testing there, on the version the host has made sure the client fetched. *Changed by decision 18:* no editing, committing or building of the codebase on clients | The user's choice | 2026-12-29 |
+| 6 | **The developer approves every command on their client, with an allow-list** of kinds of command marked always allowed. Dropped: always asking with no allow-list (too many clicks); running automatically (risky if the host goes wrong) | The user's choice | 2026-12-29 |
+| 7 | **Clients reach the host over Tailscale** (a private network; the host is never on the public internet). Every developer installs Tailscale and joins the network. Dropped: a Cloudflare tunnel (public address, only Huddle's login protects it); same local network only; a relay server | The user's choice; most private | 2026-12-29 |
+| 8 | **The host keeps a store** of every question, answer, who gave it and the links between questions; the lead and workers read and write it through tools. Dropped: the lead remembering it in its conversation (lost on compaction or restart) | Recommended and chosen by the user | 2026-12-29 |
+| 9 | **Collisions:** the lead shows each person the other's answer and asks them to agree; if they don't, the project **owner** (a role on the host) decides. Recorded either way. Dropped: the owner always deciding; first answer wins | Recommended and chosen by the user | 2026-12-29 |
+| 10 | **The first client is a terminal app** (Node CLI): question menus like AskUserQuestion (options, recommended first, Other), command approval prompts, output. A web or VS Code client can come later on the same protocol | Recommended and chosen by the user; fastest to build | 2026-12-29 |
+| 11 | **Identity: a Huddle invite token per developer.** The owner creates an invite on the host; the client stores the token; tokens can be revoked. Tailscale is the gate, the token says who it is. Dropped: Tailscale identity alone (fails if people share an account or device) | Recommended and chosen by the user | 2026-12-29 |
+| 12 | **The codebase's docs stay the official record** (decisions with reasons and who answered, in git); the host's store is the working state (open questions, assignments, dependencies, answer history). The lead writes decisions into the docs as they're made. Dropped: the store as the truth with generated docs | Recommended and chosen by the user | 2026-12-29 |
+| 13 | **Routing:** a question that depends on an earlier answer goes to whoever gave it; then to whoever works on that feature (claimer first); unrelated questions go to whoever is online with nothing waiting. Dropped: a shared list anyone pulls from | Recommended and chosen by the user | 2026-12-29 |
+| 14 | **The process comes from the codebase's CLAUDE.md;** Huddle provides the mechanics (questions, routing, commands, record). Dropped: one built-in process | Recommended and chosen by the user; keeps Huddle reusable | 2026-12-29 |
+| 15 | **When the host is off, work stops.** No offline mode on clients. Dropped: queueing answers offline; working by hand meanwhile | The user's choice | 2026-12-29 |
+| 16 | **A question whose person is away is handed to someone else after a while, with its context:** the related earlier questions and answers, who gave them, and the relevant doc parts, so the new person can answer well. Dropped: waiting; always waiting | The user's choice | 2026-12-29 |
+| 17 | **Two roles: owner and developer.** Owner: runs the host, invites and removes people, settles collisions, decides releases and outward steps. Developer: answers questions, starts features, approves commands on their own machine. Dropped: a viewer role | The user's choice | 2026-12-29 |
+| 18 | **Everything happens on the host machine:** all code and docs are written and built there, in the host's clone. **Only the host pushes; clients can only read** the codebase. For a test on a client, the host makes sure the client has fetched the right version first. **Builds are queued on the host and run one at a time.** Dropped: developers' clones for their builds (decision 5's "working on the developer's own copy") | The user's choice | 2026-12-29 |
+| 19 | **A client tests by fetching the exact commit and running the project's run command** (e.g. `gradlew runClient`), as the host tells it. Compiling for that run stays on the client and is never pushed; the host's build queue is for real builds and tests. Dropped: the host building and sending an artifact (every codebase would need a recipe for running artifacts) | Recommended and chosen by the user | 2026-12-29 |
+| 20 | **Clients fetch the code from the host only:** the host serves its clone read-only over Tailscale; clients need no GitHub write access; the client app has no push command. Dropped: relying only on the client app lacking a push command | Recommended and chosen by the user | 2026-12-29 |
+| 21 | **Batches are pulled, and the hand-on timer is set per codebase, default 1 hour.** After answering a batch the developer has two buttons: **Submit** and **Submit and get next batch**. After a plain Submit they get only a **Get next question batch** button. A batch is delivered only when asked for, so someone who asked is expected to answer; a delivered batch left unanswered past the timer means they're away, and its questions are handed on with context (decision 16) | The user's design | 2026-12-29 |
+| 22 | **The host doesn't store client state** such as which commit a client has checked out; it asks the client every time it needs to know | The user's choice; no stale copies on the host | 2026-12-29 |
+| 23 | **A batch is a few related questions from one topic** (up to about 4, one feature); the next batch can come from another feature. Dropped: everything waiting at once; one question at a time | Recommended and chosen by the user | 2026-12-29 |
+| 24 | **The owner uses a client like everyone else,** also on the host machine; owner-only actions (invites, settling ties, releases) show up there | Recommended and chosen by the user; one way in, recorded the same way | 2026-12-29 |
+| 25 | **When the host's Claude usage runs out or hits a limit, it pauses and tells everyone:** clients show "host paused: usage limit", the owner gets the reason, nothing half-done is pushed | Recommended and chosen by the user | 2026-12-29 |
+| 26 | **The host uses a claude.ai subscription login for now.** Anthropic's docs (checked 2026-12-29) say third-party developers may not offer claude.ai login or rate limits in products built on the Agent SDK without approval, and point to Console API keys. The user chose the subscription anyway, as the team is two people and Huddle isn't public, **to be confirmed with Anthropic later**. Billing stays a host setting so an API key can replace it. Dropped for now: API key only; waiting for Anthropic first | The user's choice; small private team | 2026-12-29 |
+| 27 | **The host logs:** every question, answer, hand-on and collision (who, when, which feature; a readable activity log for the owner); every client command (what, on whose machine, who approved it, exit code, trimmed output); Claude usage per session (tokens, cost). Dropped: full Claude transcripts | Recommended and chosen by the user | 2026-12-29 |
 
 ## Use cases and flows
 To be discussed.
@@ -31,17 +59,13 @@ To be discussed. First concepts: host, client, developer, question, answer, ques
 ## Risks
 - **Running commands on developers' machines** for the host is powerful: needs a clear permission model.
 - **Exposing the host** (e.g. Puya's PC) to other developers over the internet: needs authentication and a safe way to connect.
-- **All Claude usage is billed to the host's account.**
-- **The host machine must be on** for anyone to work.
+- **All Claude usage is billed to the host's account.** A claude.ai subscription login may not be allowed for this use (Agent SDK, serving several developers, maybe published); API key billing is the documented path.
+- **The host machine must be on** for anyone to work (accepted, decision 15).
+- **Using a subscription login against Anthropic's terms** (decision 26): confirm with Anthropic before more people use it or it goes public; switching to an API key is a setting.
+- **Answers are text that the lead acts on:** a developer's answer can steer the lead; developers are trusted, and commands still need approval on the machine they run on.
 
 ## Open questions
-1. How the host runs Claude: one long session, or one session per feature or topic.
-2. How clients reach the host (same network, a tunnel, a relay), and how they authenticate.
-3. What commands are for, and who approves them on the client.
-4. Who decides when answers collide.
-5. Client UI: terminal, web, VS Code.
-6. Where the record lives (the codebase's own docs, the host's store, both).
-7. Offline: what happens when the host or a client is away.
+None.
 
 ## Database
 To be decided (the host will need to store questions, answers, dependencies and clients).
