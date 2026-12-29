@@ -10,13 +10,14 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 | # | Feature | Status | Started | Projects |
 |---|---|---|---|---|
 | 0001 | [Core design](0001-core-design/README.md) | Done | 2026-12-29 | host, client |
-| 0002 | [Graphical UI](0002-graphical-ui/README.md) | Discussing | 2026-12-29 | to be decided |
+| 0002 | [Graphical UI](0002-graphical-ui/README.md) | Agreed | 2026-12-29 | host, client |
 
 ## Plan
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.
 
 ### Agreed, in this order
 1. First real use on PuyaCraft with the Claude lead (`--lead`).
+2. Discuss, then build, client 0004 Desktop app with host 0005 Serving the app (product 0002 Graphical UI).
 
 (All of product feature 0001 is Done, 2026-12-29: host 0001–0004, client 0001–0003. Adrian ran `run-game` from his own PC, also the first join from a second computer.)
 

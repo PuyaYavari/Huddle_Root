@@ -1,6 +1,6 @@
 # 0002 Graphical UI
 
-**Status:** Discussing (started 2026-12-29) · **Projects:** client, host (serving the installer and updates)
+**Status:** Agreed (2026-12-29; started 2026-12-29) · **Projects:** client, host (serving the installer and updates)
 
 ## Goal
 A graphical user interface for Huddle, next to or instead of the terminal client (requested by Puya on 2026-12-29: "let's also make a UI for it"). What it covers, who uses it and in what form is being discussed.
@@ -45,8 +45,8 @@ No new tables. The host keeps the built installers and electron-builder's `lates
 ## Open questions
 None.
 
-## Sub-features (proposed breakdown)
+## Sub-features
 | Project | Sub-feature | Covers |
 |---|---|---|
-| client | 0004 Desktop app | The Electron app: core in the main process, React screens (sidebar, status bar, banners), tray, setup and joining, `requires` checks, bundled MinGit, installer with electron-builder, self-update from the host; the Ink client removed at the end |
-| host | 0005 Serving the app | Download page and update files on the host's port (`/download`, `latest.yml`, the installer), the app folder in the data directory, the newest-version offer at sign-in, `requires` in `huddle.json` |
+| client | [0004 Desktop app](../../client/features/0004-desktop-app/README.md) | The Electron app: core in the main process, React screens (sidebar, status bar, banners), tray, setup and joining, `requires` checks, bundled MinGit, installer with electron-builder, self-update from the host; the Ink client removed at the end |
+| host | [0005 Serving the app](../../host/features/0005-serving-the-app/README.md) | Download page and update files on the host's port (`/download`, `latest.yml`, the installer), the app folder in the data directory, the newest-version offer at sign-in, `requires` in `huddle.json` |
