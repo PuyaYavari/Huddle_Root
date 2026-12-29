@@ -9,7 +9,7 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 ## Features
 | # | Feature | Status | Started | Projects |
 |---|---|---|---|---|
-| 0001 | [Core design](0001-core-design/README.md) | Agreed | 2026-12-29 | host, client |
+| 0001 | [Core design](0001-core-design/README.md) | In progress | 2026-12-29 | host, client |
 
 ## Plan
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.

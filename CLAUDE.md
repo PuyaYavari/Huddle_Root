@@ -73,3 +73,5 @@ Feature status values: `Discussing` → `Agreed` (ready to build / to break down
 
 ## Environment
 - Puya's Windows 11 machine; GitHub CLI (`gh`) logged in as PuyaYavari. C: is nearly full: keep caches and tools on D:.
+- Node.js 26 LTS (installed 2026-12-29 with winget, replacing Node 18; Huddle needs Node 24+ for `node:sqlite`). Shells opened before the install may still find Node 18: put `C:\Program Files\nodejs` first on the PATH or open a new one.
+- Tailscale is installed; this machine's Tailscale IPv4 address was 100.82.74.117 on 2026-12-29 (`tailscale ip -4`).
