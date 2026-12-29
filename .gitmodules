@@ -1,0 +1,6 @@
+[submodule "host"]
+	path = host
+	url = https://github.com/PuyaYavari/huddle_host.git
+[submodule "client"]
+	path = client
+	url = https://github.com/PuyaYavari/huddle_client.git

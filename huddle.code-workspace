@@ -1,0 +1,16 @@
+{
+  // VS Code multi-root workspace: the root (product docs) plus one folder per project.
+  // Open with File > Open Workspace from File.
+  "folders": [
+    { "name": "Huddle (root)", "path": "." },
+    { "name": "host", "path": "host" },
+    { "name": "client", "path": "client" }
+  ],
+  "settings": {
+    "files.exclude": {
+      // Each project appears as its own folder; don't show it twice under the root.
+      "host": true,
+      "client": true
+    }
+  }
+}
