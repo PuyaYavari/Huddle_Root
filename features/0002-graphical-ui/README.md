@@ -1,6 +1,6 @@
 # 0002 Graphical UI
 
-**Status:** In progress (building since 2026-12-29; agreed 2026-12-29) · **Projects:** client, host (serving the installer and updates)
+**Status:** Done (2026-12-30; confirmed by Puya after using the app on PuyaCraft and updating it over the host; agreed 2026-12-29) · **Projects:** client, host (serving the installer and updates)
 
 ## Goal
 A graphical user interface for Huddle, next to or instead of the terminal client (requested by Puya on 2026-12-29: "let's also make a UI for it"). What it covers, who uses it and in what form is being discussed.

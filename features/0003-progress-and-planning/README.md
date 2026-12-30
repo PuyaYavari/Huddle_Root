@@ -1,6 +1,6 @@
 # Progress and planning
 
-**Status:** Discussing (started 2026-12-30) · **Projects:** host, client (to be confirmed in the breakdown)
+**Status:** Agreed (2026-12-30; started 2026-12-30) · **Projects:** host, client
 
 ## Goal
 Give the team a strategic view of the codebase's features next to the question-by-question work: where each feature stands, what comes next and why, and a place for the owner to shape the plan and the project's future together with the lead.
@@ -35,11 +35,11 @@ Give the team a strategic view of the codebase's features next to the question-b
 ## Open questions
 None.
 
-## Sub-features (proposed)
+## Sub-features
 | Project | Feature | What |
 |---|---|---|
-| host | 0006 Feature overview and planning | The overview store (per feature: name, level, parent, group, status, description, milestones, updated), question counts per feature, planning threads and messages, proposals (before/after, Apply/Reject, the commit and diff once applied), plan history; the lead's tools to write the overview, reply in threads and make proposals; refresh after doc changes and on request; protocol additions |
-| client | 0005 Progress and planning | Progress (tabs, product features with project features inside, bars, expanded description and checklist, question counts); Planning (order with drag to reorder, threads, proposal cards, history with diffs; read-only order for developers); Owner → Open questions grouped by feature |
+| host | [0006 Feature overview and planning](../../host/features/0006-feature-overview-and-planning/README.md) (Discussing) | The overview store (per feature: name, level, parent, group, status, description, milestones, updated), question counts per feature, planning threads and messages, proposals (before/after, Apply/Reject, the commit and diff once applied), plan history; the lead's tools to write the overview, reply in threads and make proposals; refresh after doc changes and on request; protocol additions |
+| client | [0005 Progress and planning](../../client/features/0005-progress-and-planning/README.md) (Discussing) | Progress (tabs, product features with project features inside, bars, expanded description and checklist, question counts); Planning (order with drag to reorder, threads, proposal cards, history with diffs; read-only order for developers); Owner → Open questions grouped by feature |
 
 ## Commits
 | Commit | Date | Release | What |
