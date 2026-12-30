@@ -13,13 +13,19 @@ Give the team a strategic view of the codebase's features next to the question-b
 ## Decisions
 | # | Decision | Why |
 |---|---|---|
+| 1 | **The lead keeps a feature overview from the codebase's docs** (feature indexes, the plan, groups, each feature document): per feature its name, status, a short description, what's done and what's left; it refreshes the overview when the docs change. The host adds the live question counts (unanswered / total per feature) from its store. Dropped: the host parsing the docs itself (exact and free, but tied to one doc layout and without descriptions) | Recommended and chosen (2026-12-30); keeps Huddle usable with any codebase's docs |
+| 2 | **A progress bar is milestones done out of total,** a short checklist per feature kept by the lead (e.g. discussed, documents agreed, built, tested, confirmed, plus the build steps the document lists); the expanded box shows the checklist. Dropped: status stages only (too coarse); the lead's own percentage (hard to check) | Recommended and chosen (2026-12-30) |
+| 3 | **Product features, with their project features inside,** each with its own bar; feature groups shown as a label. Dropped: project features only; product features only | Recommended and chosen (2026-12-30) |
+| 4 | **Tabs:** *In progress* = started features (Discussing, Agreed, In progress); *Not started yet* = the plan's items without a folder yet, in plan order (agreed first, then unscheduled); *Complete* = Done, with Postponed and Dropped marked as such. Dropped: Agreed counted as not started | Recommended and chosen (2026-12-30) |
+| 5 | **Planning is conversation threads with the lead, plus proposals:** threads by subject ("Feature order", "Future of the project", one per feature when the owner opens it); the lead replies in full text (lists, tables); when it suggests a change (a new order, a new feature, a changed scope) it shows a proposal card (before → after) with Apply / Reject; Apply makes it update the docs and commit. Dropped: one chat without proposals; the lead changing docs directly | Recommended and chosen (2026-12-30) |
+| 6 | **The lead itself answers in Planning,** with planning messages first in its queue. Dropped: a separate planning session (would split who owns the plan docs) | Recommended and chosen (2026-12-30) |
+| 7 | **The owner can drag to reorder the plan;** the lead applies the new order to the docs, commits, and comments in the order thread if it breaks a dependency. Dropped: reordering only through the discussion | Recommended and chosen (2026-12-30) |
+| 8 | **The owner discusses; developers see the order read-only** (as in Progress → Not started yet), not the planning threads. Dropped: owner only; everyone reading the threads | Recommended and chosen (2026-12-30) |
 
 ## Open questions
-- Where the feature list, descriptions and progress come from.
-- What a progress bar measures.
-- Which level of features is shown (product, project, both).
-- Which statuses go in which tab.
-- How the planning discussion works (a conversation with the lead, proposals, reordering), what "see the changes in action" means, who may see the plan.
+- What "see the changes in action" means.
+- Grouping open questions by feature for the owner: details.
+- Updates of the overview: when, cost, what if the lead is busy or paused.
 
 ## Sub-features
 To be decided at the breakdown.
