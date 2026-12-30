@@ -21,14 +21,25 @@ Give the team a strategic view of the codebase's features next to the question-b
 | 6 | **The lead itself answers in Planning,** with planning messages first in its queue. Dropped: a separate planning session (would split who owns the plan docs) | Recommended and chosen (2026-12-30) |
 | 7 | **The owner can drag to reorder the plan;** the lead applies the new order to the docs, commits, and comments in the order thread if it breaks a dependency. Dropped: reordering only through the discussion | Recommended and chosen (2026-12-30) |
 | 8 | **The owner discusses; developers see the order read-only** (as in Progress → Not started yet), not the planning threads. Dropped: owner only; everyone reading the threads | Recommended and chosen (2026-12-30) |
+| 9 | **"See the changes in action":** when the lead applies a proposal or a reorder, Planning and Progress change in front of the owner, with the changed items highlighted for a while; a plan history lists each applied change (when, why, its commit), and each can be opened to see the documents' text before and after (a diff). Not included: running the game from a feature's thread | Recommended and chosen (2026-12-30) |
+| 10 | **Owner → Open questions grouped by feature:** a collapsible box per feature (in plan order, "General" last) with the feature's name and *unanswered / total* in the header; boxes with unanswered questions start open; inside, the unanswered questions with who has them, how long and hand on (as today), and the answered ones folded under "Answered (n)" with who answered and the answer. Dropped: listing only the unanswered | Recommended and chosen (2026-12-30) |
+| 11 | **The overview is refreshed after doc changes:** the lead updates the features it changed when it commits docs; when the host pulls others' changes (e.g. a merged branch) it asks the lead to refresh those; the owner has a Refresh button for a full refresh. Dropped: only after doc changes; on a schedule | Recommended and chosen (2026-12-30); each refresh uses some of the subscription |
+| 12 | **Progress and Planning are sidebar sections:** Progress for everyone; Planning for the owner, where developers see the plan's order read-only; Owner keeps the operational tabs. Dropped: both inside Owner | Recommended and chosen (2026-12-30) |
+
+## Risks
+- **The lead's context:** long planning discussions go into the same session as the question work and fill its context sooner (more compaction, higher usage). Mitigation: threads are stored on the host, so the lead can be given a thread's history again instead of keeping it all in mind; watch it in the first weeks.
+- **A stale overview:** if the lead is busy or paused, Progress shows the last overview with its time ("updated 2 h ago"); the question counts stay live.
+- **Proposals racing other changes:** a proposal applied after the docs changed underneath it (e.g. a developer's merged branch) could undo something; the lead re-reads the docs before applying and refuses or rewrites a proposal that no longer fits.
+- **Doc layout differences:** another codebase may keep its plan elsewhere; the lead's overview (decision 1) absorbs that, but reordering (decision 7) needs the lead to know where the order lives.
 
 ## Open questions
-- What "see the changes in action" means.
-- Grouping open questions by feature for the owner: details.
-- Updates of the overview: when, cost, what if the lead is busy or paused.
+None.
 
-## Sub-features
-To be decided at the breakdown.
+## Sub-features (proposed)
+| Project | Feature | What |
+|---|---|---|
+| host | 0006 Feature overview and planning | The overview store (per feature: name, level, parent, group, status, description, milestones, updated), question counts per feature, planning threads and messages, proposals (before/after, Apply/Reject, the commit and diff once applied), plan history; the lead's tools to write the overview, reply in threads and make proposals; refresh after doc changes and on request; protocol additions |
+| client | 0005 Progress and planning | Progress (tabs, product features with project features inside, bars, expanded description and checklist, question counts); Planning (order with drag to reorder, threads, proposal cards, history with diffs; read-only order for developers); Owner → Open questions grouped by feature |
 
 ## Commits
 | Commit | Date | Release | What |
