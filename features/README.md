@@ -11,13 +11,13 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 |---|---|---|---|---|
 | 0001 | [Core design](0001-core-design/README.md) | Done | 2026-12-29 | host, client |
 | 0002 | [Graphical UI](0002-graphical-ui/README.md) | Done | 2026-12-29 | host, client |
-| 0003 | [Progress and planning](0003-progress-and-planning/README.md) | Agreed | 2026-12-30 | host, client |
+| 0003 | [Progress and planning](0003-progress-and-planning/README.md) | In progress (Puya) | 2026-12-30 | host, client |
 
 ## Plan
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.
 
 ### Agreed, in this order
-1. Discuss host 0006 Feature overview and planning and client 0005 Progress and planning (product 0003, agreed 2026-12-30), then build them.
+1. Build host 0006 Feature overview and planning, then client 0005 Progress and planning (product 0003; both agreed 2026-12-30, building since).
 
 (Product feature 0001 is Done, 2026-12-29: host 0001–0004, client 0001–0003. Product feature 0002 Graphical UI is Done, 2026-12-30: host 0005, client 0004; first real use on PuyaCraft with the Claude lead since 2026-12-29.)
 

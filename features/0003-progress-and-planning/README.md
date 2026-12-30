@@ -1,6 +1,6 @@
 # Progress and planning
 
-**Status:** Agreed (2026-12-30; started 2026-12-30) · **Projects:** host, client
+**Status:** In progress (Puya; agreed 2026-12-30) · **Projects:** host, client
 
 ## Goal
 Give the team a strategic view of the codebase's features next to the question-by-question work: where each feature stands, what comes next and why, and a place for the owner to shape the plan and the project's future together with the lead.
