@@ -11,6 +11,7 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 |---|---|---|---|---|
 | 0001 | [Core design](0001-core-design/README.md) | Done | 2026-12-29 | host, client |
 | 0002 | [Graphical UI](0002-graphical-ui/README.md) | In progress | 2026-12-29 | host, client |
+| 0003 | [Progress and planning](0003-progress-and-planning/README.md) | Discussing | 2026-12-30 | host, client |
 
 ## Plan
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.
