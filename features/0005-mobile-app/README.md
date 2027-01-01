@@ -1,6 +1,6 @@
 # Mobile app
 
-**Status:** In progress (Puya; agreed 2027-01-01; started 2027-01-01) · broken down into the project features below · **Projects:** hub, host, client
+**Status:** Done (2027-01-01; confirmed by Puya on the phone); agreed and started 2027-01-01 · broken down into the project features below · **Projects:** hub, host, client
 
 ## Goal
 A Huddle app for the phone, so people can take part in a project away from their PC: everything that doesn't need the codebase works on the phone; what needs a PC and the codebase waits for the PC app, and the person is told what is waiting and why.
@@ -50,9 +50,9 @@ A Huddle app for the phone, so people can take part in a project away from their
 None.
 
 ## Project features
-- [hub 0002 Phones](../../hub/features/0002-phones/README.md): In progress
-- [host 0008 PC-only work](../../host/features/0008-pc-only-work/README.md): In progress
-- [client 0007 Mobile](../../client/features/0007-mobile/README.md): In progress
+- [hub 0002 Phones](../../hub/features/0002-phones/README.md): Done
+- [host 0008 PC-only work](../../host/features/0008-pc-only-work/README.md): Done
+- [client 0007 Mobile](../../client/features/0007-mobile/README.md): Done
 
 ## Commits
 | Commit | Date | Release | What |
