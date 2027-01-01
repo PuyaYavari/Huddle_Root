@@ -14,9 +14,10 @@ Built to be reusable, and maybe shared publicly later. **First user: PuyaCraft**
 |---|---|---|---|
 | `host/` | The central agent: Claude, question tracking and dependencies, the record, commands to clients | TypeScript / Node, Claude Agent SDK (intended) | `host/CLAUDE.md` |
 | `client/` | What each developer runs: questions and answers, runs the host's commands | Electron desktop app (TypeScript, React), Windows installer served by the host | `client/CLAUDE.md` |
+| `hub/` | One installation for several projects: accounts, projects and access, a host per project started on demand, one address that forwards to them (product 0004; being discussed, no code yet) | TypeScript / Node (intended) | `hub/CLAUDE.md` |
 
 ## Architecture
-One host per codebase; any number of clients connect to it. Only the host talks to Claude. Everything else is decided feature by feature, starting with feature 0001.
+One host per codebase; any number of clients connect to it. Coming with product 0004: a **hub** per machine runs the hosts of several projects as child processes, holds the accounts and access, and is the one address clients connect to. Only the host talks to Claude. Everything else is decided feature by feature, starting with feature 0001.
 
 VS Code: open `huddle.code-workspace` (multi-root: the root plus one folder per project).
 
@@ -26,8 +27,8 @@ VS Code: open `huddle.code-workspace` (multi-root: the root plus one folder per 
 - **A central agent with clients**, chosen over a lighter git-only scheme (discussion claims and question ids in the docs) (user, 2026-12-29; reason not recorded beyond wanting the agent to know who answered what and how questions connect).
 - **Only the host uses Claude.** Clients are UIs and command runners and need no Claude subscription or credentials (user, 2026-12-29).
 - **Parallel work within a feature:** several people can work on one feature as long as their decisions don't collide; unrelated questions can go to different people (user, 2026-12-29).
-- **Private GitHub repos for now**; license picked if and when it goes public (user, 2026-12-29).
-- **Projects host + client; intended stack TypeScript / Node** (the stack is confirmed or changed in feature 0001).
+- **Public GitHub repos** (Huddle_Root, huddle_host, huddle_client, huddle_hub): private at first (2026-12-29), made public by Puya; huddle_hub created public on 2027-01-01. License not picked yet.
+- **Projects host + client; stack TypeScript / Node** (confirmed in feature 0001). **hub** added on 2027-01-01 as its own repo (product 0004 decision 8).
 
 ## Development process (important: the user's chosen way of working)
 Every feature goes through two phases. **No code before the feature's documents are agreed.**

@@ -4,13 +4,15 @@
   "folders": [
     { "name": "Huddle (root)", "path": "." },
     { "name": "host", "path": "host" },
-    { "name": "client", "path": "client" }
+    { "name": "client", "path": "client" },
+    { "name": "hub", "path": "hub" }
   ],
   "settings": {
     "files.exclude": {
       // Each project appears as its own folder; don't show it twice under the root.
       "host": true,
-      "client": true
+      "client": true,
+      "hub": true
     }
   }
 }

@@ -1,6 +1,6 @@
 # Progress and planning
 
-**Status:** In progress (Puya; agreed 2026-12-30) · **Projects:** host, client
+**Status:** Done (2027-01-01; agreed 2026-12-30; confirmed by Puya after using app 0.3.0–0.3.3 on PuyaCraft) · **Projects:** host, client
 
 ## Goal
 Give the team a strategic view of the codebase's features next to the question-by-question work: where each feature stands, what comes next and why, and a place for the owner to shape the plan and the project's future together with the lead.
