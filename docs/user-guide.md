@@ -58,6 +58,11 @@ If you run the app on the hub machine itself, it works in the codebase directly,
 - **Topics**: conversations with the lead about the project's direction ("Feature order", "Future of the project", or a new topic). The lead can answer with a **proposal** that an owner applies or rejects.
 - **Plan order**: the agreed next features. Owners reorder them by dragging the grip, or with the arrows on a phone. Select a feature to discuss it.
 
+## What the agents are doing
+While the builder or the lead works, the status bar (on a phone: the line under the title) says what it is doing, such as "Builder: edited Needs.java · 0008 offline villager life". It says "thinking" when the agent has taken no step for a while, and "waiting for …" when it waits for an answer, an approval or someone to try a build. Select the line to open the details: both agents, and the builder's progress notes. Owners also see each step and the token use and cost of each run of the last 7 days.
+
+In **Progress**, the feature being built shows **Building**, with its progress notes. Project cards show **Building** or **Lead working**. You get a notification when a build is ready to try; owners also get one when the agents stop (builds failing again and again, or the usage limit).
+
 ## For owners
 **Owner** has four tabs:
 - **Approvals**: outward steps the lead wants to take that the project's `CLAUDE.md` doesn't hand over, such as a push or a release. Approve or decline each one, with a note.

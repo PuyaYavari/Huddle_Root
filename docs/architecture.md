@@ -30,6 +30,7 @@ The host is the only part that talks to Claude. It runs next to the project's co
 - **The desk** holds the questions. It puts them into batches, routes each to the right person (whoever answered a question it depends on, or whoever works on the topic, or whoever is free), hands unanswered work on after a time, handles clarifications, skips and collisions between answers, and keeps questions that need a PC away from phones.
 - **Commands** go to a developer's app and come back with output and files. A command for the host's own computer waits for the build queue, and a command for someone on their phone waits for their PC.
 - **Approvals**: outward steps that the `CLAUDE.md` doesn't hand over (pushes, releases) wait for an owner's decision.
+- **Activity** turns the agents' tool calls into a status line and a step log in plain words (never file contents or command output), and keeps the builder's progress notes and each run's usage. Steps and runs are kept for 7 days.
 - **Planning** keeps the feature overview, the plan order, planning topics and proposals.
 - **The store** is a SQLite database (`node:sqlite`) with numbered migrations. It is the record of questions, answers, batches, commands, approvals and planning.
 - **The git server** serves the codebase read-only over git smart HTTP, so developers' apps can clone and fetch it.
