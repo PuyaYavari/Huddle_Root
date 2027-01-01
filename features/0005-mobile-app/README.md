@@ -15,10 +15,15 @@ A Huddle app for the phone, so people can take part in a project away from their
 ## Decisions
 | # | Decision | Why |
 |---|---|---|
+| 1 | **Android first, iOS later.** Built so iOS stays possible. Dropped: both from the start; Android only | Puya (2027-01-01), reason not recorded |
+| 2 | **One device at a time: the phone takes over from the PC while it's used.** The hub's one-device rule (hub 0001 decision 7) stays; signing in on one ends the other's connection. Dropped: one PC and one phone online at once; any number of devices | Puya (2027-01-01), reason not recorded |
+| 3 | **A phone joins from the person's PC app with a QR code** (hub address and a one-time code), so the owner needn't make an invite. Dropped: an owner invite; both | Recommended and chosen (2027-01-01) |
+| 4 | **Both devices stay signed in; only one is connected at a time.** The phone and the PC each keep their own sign-in; opening the app on one connects it and puts the other on "in use on your phone/PC" with "Use here". Refines decision 2. Dropped: the newest sign-in replacing the other | Recommended and chosen (2027-01-01); nothing to redo when switching |
+| 5 | **The QR code is needed only the first time.** After that the phone opens and connects on its own sign-in, without the PC app | Puya (2027-01-01): "no need to open the pc app on each connection" |
+| 6 | **The PC takes over when you use it**, and whatever waited for the PC is shown first there. Dropped: the PC always winning while it runs | Recommended and chosen (2027-01-01) |
 
 ## Open questions
-- Platforms (Android, iOS) and how the app is built and installed.
-- Accounts and devices: a phone next to the PC (the hub allows one device per person today, hub 0001 decision 7).
+- How the app is built and installed (PWA served by the hub or Flutter; Puya asked for the downsides of each, then what turning on HTTPS in Tailscale changes and costs: free, nothing changes for other services like E-Care, machine and tailnet names show in public certificate logs).
 - What the phone shows and does, screen by screen; what the hub owner can do from it.
 - How the lead knows who is on a phone, and how work that needs a PC is marked, routed and waited for.
 - How the person is told about PC-only work (on the phone and when the PC app opens).
