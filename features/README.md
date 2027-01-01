@@ -13,13 +13,13 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 | 0002 | [Graphical UI](0002-graphical-ui/README.md) | Done | 2026-12-29 | host, client |
 | 0003 | [Progress and planning](0003-progress-and-planning/README.md) | Done | 2026-12-30 | host, client |
 | 0004 | [Multi-project hub](0004-multi-project-hub/README.md) | Done | 2027-01-01 | hub, host, client |
-| 0005 | [Mobile app](0005-mobile-app/README.md) | Agreed | 2027-01-01 | hub, host, client |
+| 0005 | [Mobile app](0005-mobile-app/README.md) | In progress (Puya) | 2027-01-01 | hub, host, client |
 
 ## Plan
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.
 
 ### Agreed, in this order
-1. Product 0005 Mobile app (agreed 2027-01-01): discuss its project features hub 0002 Phones, host 0008 PC-only work and client 0007 Mobile, then build host and hub first, then app 0.5.0 with the mobile build (decision 22).
+1. Product 0005 Mobile app (agreed 2027-01-01): build host 0008 PC-only work, hub 0002 Phones, then client 0007 Mobile (app 0.5.0 with the mobile build; decision 22); all three agreed 2027-01-01. Puya turns on HTTPS certificates in the Tailscale admin console; asked before restarting the hub, running `tailscale serve` and publishing.
 
 (Product feature 0001 is Done, 2026-12-29: host 0001–0004, client 0001–0003. Product feature 0002 Graphical UI is Done, 2026-12-30: host 0005, client 0004; first real use on PuyaCraft with the Claude lead since 2026-12-29. Product feature 0003 Progress and planning is Done, 2027-01-01: host 0006, client 0005, app 0.3.3. Product feature 0004 Multi-project hub is Done, 2027-01-01: hub 0001, host 0007, client 0006, app 0.4.0; PuyaCraft and DietBot run under the hub.)
 
