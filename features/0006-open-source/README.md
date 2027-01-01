@@ -41,6 +41,18 @@ None: built as one piece across the four repos (agreed 2027-01-01), as it is doc
 - **Root:** `README.md` (what it is, how it works, requirements, quick start, docs, repositories), `LICENSE` (MIT), `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), `CONTRIBUTING.md`, `SECURITY.md`, `.github/` (issue forms for a bug and a feature proposal, links to private reporting and the guides, a pull request template).
 - **`docs/`:** `setup.md`, `user-guide.md`, `huddle-json.md`, `architecture.md`, `protocol.md`, and `images/` (screenshots from the end-to-end tests, with the example names).
 - **host, hub, client:** a README each (what it is, build and test, links to the root), `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, a short `CONTRIBUTING.md` pointing to the root's, the same `.github/` templates, and `.github/workflows/ci.yml` (decision 8): Node 24 on windows-latest; the hub and client check the host (and hub) out beside them, as they depend on them by path; the client skips Electron's download and also builds the phone app.
+- **Found by CI:** adding a project failed when the folder's path was a short (8.3) Windows name, as on GitHub's runners: the hub compared it with git's long path. Both now go through `realpath` (hub `checkRoot`).
 - **Found on the way:** the phone's Next button in a question batch wrapped inside its label ("N / ex / t"); the actions of a batch now wrap as whole buttons (client `src/mobile/mobile.css`).
 - **Still to do:** the GitHub settings (decisions 3 and 9: rulesets on `master`, private vulnerability reporting), after the owner's go-ahead.
 
+## Commits
+| Commit | Repo | Date | Release | What |
+|---|---|---|---|---|
+| [d5a3c82](https://github.com/PuyaYavari/Huddle_Root/commit/d5a3c8244fe7c081bd0e1eda36b8795bd2785b02) | Huddle_Root | 2027-01-01 | | Discussion started |
+| [3d48058](https://github.com/PuyaYavari/Huddle_Root/commit/3d48058f331f7ec3b300ba1eee6acd7e1a4008a6) | Huddle_Root | 2027-01-01 | | Decisions 5-11 |
+| [129e03d](https://github.com/PuyaYavari/huddle_host/commit/129e03d5008bfb0416f85b5b7b300a073ec8fc91) | huddle_host | 2027-01-01 | | host: licence, README, community files, CI, generic names |
+| [cff7ff4](https://github.com/PuyaYavari/huddle_hub/commit/cff7ff416c18b1ddf1d33e9ee58437b7059f565e) | huddle_hub | 2027-01-01 | | hub: licence, README, community files, CI, generic names |
+| [3c1b648](https://github.com/PuyaYavari/huddle_hub/commit/3c1b64852b7f8cf4e24ac0a7caff8b2f8f004a73) | huddle_hub | 2027-01-01 | | hub: short Windows paths when adding a project |
+| [6ac49a3](https://github.com/PuyaYavari/huddle_client/commit/6ac49a3fe7acc6fd51400cd7abdeb56913a12407) | huddle_client | 2027-01-01 | | client: the phone's Next button no longer wraps |
+| [20b1bda](https://github.com/PuyaYavari/huddle_client/commit/20b1bda41f9a882b7a935827a156f0ac1b3768a8) | huddle_client | 2027-01-01 | | client: licence, README, community files, CI, generic names |
+| [4333045](https://github.com/PuyaYavari/Huddle_Root/commit/43330454982036a8fcdb1de80a9f728a24653578) | Huddle_Root | 2027-01-01 | | Root: README, docs/, licence, community files, templates |
