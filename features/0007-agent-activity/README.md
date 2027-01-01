@@ -1,6 +1,6 @@
 # Agent activity
 
-**Status:** Discussing (started 2027-01-01) · **Projects:** host, hub, client (to be confirmed)
+**Status:** In progress (agreed 2027-01-01) · **Projects:** host, hub, client (to be confirmed)
 
 ## Goal
 Let people see what the project's agents are doing, so a running build or a busy lead no longer looks the same as nothing happening.
@@ -49,6 +49,6 @@ Let people see what the project's agents are doing, so a running build or a busy
 None left.
 
 ## Sub-features
-- **host 0009 Agent activity**: the status of the lead and the builder from their turns and tool calls (including "thinking" and the time since the last step, waiting for someone, paused by the usage limit); the plain-words step log; the builder's progress notes kept on the feature; token use and cost per run; 7-day retention; protocol 2.2 (status field, details request, live additions); the `notify` events for "built, try it" and "stopped".
-- **hub 0003 Activity on cards**: what is working, per project, on the project cards; phone pushes for the new notify kinds; desktop tray notices come from the app.
-- **client 0008 Activity view**: the status bar line (desktop bottom, phone under the title), the details panel (developer and owner views), the building feature in Progress with its notes, the card badges, the tray notices.
+- **[host 0009 Agent activity](../../host/features/0009-agent-activity/README.md)**: the status of the lead and the builder from their turns and tool calls (including "thinking" and the time since the last step, waiting for someone, paused by the usage limit); the plain-words step log; the builder's progress notes kept on the feature; token use and cost per run; 7-day retention; protocol 2.2 (status field, details request, live additions); the `notify` events for "built, try it" and "stopped".
+- **[hub 0003 Activity on cards](../../hub/features/0003-activity-on-cards/README.md)**: what is working, per project, on the project cards; phone pushes for the new notify kinds; desktop tray notices come from the app.
+- **[client 0008 Activity view](../../client/features/0008-activity-view/README.md)**: the status bar line (desktop bottom, phone under the title), the details panel (developer and owner views), the building feature in Progress with its notes, the card badges, the tray notices.
