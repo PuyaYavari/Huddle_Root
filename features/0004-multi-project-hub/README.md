@@ -1,6 +1,6 @@
 # Multi-project hub
 
-**Status:** In progress (Puya; agreed 2027-01-01; started 2027-01-01) · broken down into the project features below
+**Status:** Done (2027-01-01, confirmed by Puya; agreed and started 2027-01-01) · broken down into the project features below
 **Projects:** hub (new), host, client
 
 ## Goal
@@ -70,9 +70,9 @@ One Huddle installation serves **several projects (codebases) at once**. A **hub
 - **A console window** (decision 20): closing it stops every project.
 
 ## Project features
-- [hub 0001 Hub](../../hub/features/0001-hub/README.md): In progress
-- [host 0007 Behind the hub](../../host/features/0007-behind-the-hub/README.md): In progress
-- [client 0006 Projects](../../client/features/0006-projects/README.md): In progress
+- [hub 0001 Hub](../../hub/features/0001-hub/README.md): Done
+- [host 0007 Behind the hub](../../host/features/0007-behind-the-hub/README.md): Done
+- [client 0006 Projects](../../client/features/0006-projects/README.md): Done
 
 ## Breakdown (what each covers)
 - **hub 0001 Hub** (new repo `huddle_hub`, submodule `hub/`): accounts, invites, projects, access, pass, forwarding, host processes (start/stop/idle/restart), usage, activity, serving the app, adopting an existing host, the starter huddle.json.

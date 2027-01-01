@@ -1,6 +1,6 @@
 # Mobile app
 
-**Status:** Discussing (started 2027-01-01) · **Projects:** hub, host, client
+**Status:** Agreed (2027-01-01; started 2027-01-01) · broken down into the project features below · **Projects:** hub, host, client
 
 ## Goal
 A Huddle app for the phone, so people can take part in a project away from their PC: everything that doesn't need the codebase works on the phone; what needs a PC and the codebase waits for the PC app, and the person is told what is waiting and why.
@@ -49,8 +49,10 @@ A Huddle app for the phone, so people can take part in a project away from their
 ## Open questions
 None.
 
-## Sub-features
-hub 0002 Phones, host 0008 PC-only work, client 0007 Mobile (decision 20); created when this feature is agreed.
+## Project features
+- [hub 0002 Phones](../../hub/features/0002-phones/README.md): Discussing
+- [host 0008 PC-only work](../../host/features/0008-pc-only-work/README.md): Discussing
+- [client 0007 Mobile](../../client/features/0007-mobile/README.md): Discussing
 
 ## Commits
 | Commit | Date | Release | What |
