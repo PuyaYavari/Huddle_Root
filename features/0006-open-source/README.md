@@ -43,7 +43,7 @@ None: built as one piece across the four repos (agreed 2027-01-01), as it is doc
 - **host, hub, client:** a README each (what it is, build and test, links to the root), `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, a short `CONTRIBUTING.md` pointing to the root's, the same `.github/` templates, and `.github/workflows/ci.yml` (decision 8): Node 24 on windows-latest; the hub and client check the host (and hub) out beside them, as they depend on them by path; the client skips Electron's download and also builds the phone app.
 - **Found by CI:** adding a project failed when the folder's path was a short (8.3) Windows name, as on GitHub's runners: the hub compared it with git's long path. Both now go through `realpath` (hub `checkRoot`).
 - **Found on the way:** the phone's Next button in a question batch wrapped inside its label ("N / ex / t"); the actions of a batch now wrap as whole buttons (client `src/mobile/mobile.css`).
-- **Still to do:** the GitHub settings (decisions 3 and 9: rulesets on `master`, private vulnerability reporting), after the owner's go-ahead.
+- **GitHub settings** (decisions 3 and 9, applied 2027-01-01 with the owner's go-ahead): a ruleset "Protect master" on the default branch of all four repos: a pull request with 1 approval (stale approvals dismissed on push), no deletion, no force-push, and in the three code repos the CI check `test` must pass (the root has no CI). Repository admins bypass it always, so the owner, and Claude working for the owner, still push directly. Private vulnerability reporting is on in all four.
 
 ## Commits
 | Commit | Repo | Date | Release | What |
