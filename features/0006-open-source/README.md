@@ -1,6 +1,6 @@
 # Open source
 
-**Status:** In progress (agreed 2027-01-01) · **Projects:** root, host, hub, client
+**Status:** Done (agreed and built 2027-01-01; the owner confirmed the repos on 2027-01-01) · **Projects:** root, host, hub, client
 
 ## Goal
 Make Huddle an open-source project anyone can use: the documents someone needs to understand it, set it up and contribute, a licence, and the repos protected so nobody but the owner changes `master` without review.
