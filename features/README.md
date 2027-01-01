@@ -12,13 +12,13 @@ Project feature logs: `../host/features/` (the central agent), `../client/featur
 | 0001 | [Core design](0001-core-design/README.md) | Done | 2026-12-29 | host, client |
 | 0002 | [Graphical UI](0002-graphical-ui/README.md) | Done | 2026-12-29 | host, client |
 | 0003 | [Progress and planning](0003-progress-and-planning/README.md) | Done | 2026-12-30 | host, client |
-| 0004 | [Multi-project hub](0004-multi-project-hub/README.md) | Agreed | 2027-01-01 | hub, host, client |
+| 0004 | [Multi-project hub](0004-multi-project-hub/README.md) | In progress (Puya) | 2027-01-01 | hub, host, client |
 
 ## Plan
 What comes next. When work on an item starts, it either becomes a sub-feature of an existing feature or gets the next feature number here; then it leaves this list.
 
 ### Agreed, in this order
-1. Discuss, then build, product 0004 Multi-project hub: hub 0001 Hub, host 0007 Behind the hub, client 0006 Projects (agreed 2027-01-01).
+1. Build product 0004 Multi-project hub in this order: host 0007 Behind the hub, hub 0001 Hub, client 0006 Projects; then a dry run of the PuyaCraft migration on a copy; then the real migration (asked first). All three agreed 2027-01-01.
 
 (Product feature 0001 is Done, 2026-12-29: host 0001–0004, client 0001–0003. Product feature 0002 Graphical UI is Done, 2026-12-30: host 0005, client 0004; first real use on PuyaCraft with the Claude lead since 2026-12-29. Product feature 0003 Progress and planning is Done, 2027-01-01: host 0006, client 0005, app 0.3.3.)
 
