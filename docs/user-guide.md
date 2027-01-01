@@ -61,7 +61,7 @@ If you run the app on the hub machine itself, it works in the codebase directly,
 ## What the agents are doing
 While the builder or the lead works, the status bar (on a phone: the line under the title) says what it is doing, such as "Builder: edited Needs.java · 0008 offline villager life". It says "thinking" when the agent has taken no step for a while, and "waiting for …" when it waits for an answer, an approval or someone to try a build. Select the line to open the details: both agents, and the builder's progress notes. Owners also see each step and the token use and cost of each run of the last 7 days.
 
-In **Progress**, the feature being built shows **Building**, with its progress notes. Project cards show **Building** or **Lead working**. You get a notification when a build is ready to try; owners also get one when the agents stop (builds failing again and again, or the usage limit).
+While nothing waits for you, **Questions** shows what is being built instead of the batch button. In **Progress**, the feature being built shows **Building**, with its progress notes. Project cards show **Building** or **Lead working**. You get a notification when a build is ready to try; owners also get one when the agents stop (the builder ends without finishing, or the usage limit). In **Owner > Build jobs**, a failed job says why, and opens to the end of its output.
 
 ## For owners
 **Owner** has four tabs:
