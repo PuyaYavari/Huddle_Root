@@ -1,11 +1,11 @@
 # Progress and planning
 
-**Status:** Done (2027-01-01; agreed 2026-12-30; confirmed by Puya after using app 0.3.0–0.3.3 on PuyaCraft) · **Projects:** host, client
+**Status:** Done (2027-01-01; agreed 2026-12-30; confirmed by the owner after using app 0.3.0–0.3.3 on the first project) · **Projects:** host, client
 
 ## Goal
 Give the team a strategic view of the codebase's features next to the question-by-question work: where each feature stands, what comes next and why, and a place for the owner to shape the plan and the project's future together with the lead.
 
-## What Puya asked for (2026-12-30, after the first real use on PuyaCraft)
+## What the owner asked for (2026-12-30, after the first real use on the first project)
 1. **Owner → Open questions grouped by feature:** each feature a collapsible box, its header with the feature's name and *unanswered / total* questions.
 2. **A Progress section everyone can see:** the features, each with a progress bar; expanded, a description of that feature. Three tabs: **In progress**, **Not started yet**, **Complete**.
 3. **A Planning tab for the owner:** the order of the features; discuss the order with Claude and reorder if needed; discuss the future of the project and the details of each feature, and see the changes in action. Not like submitting answers: a strategic, overall view and discussion.

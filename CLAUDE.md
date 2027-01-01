@@ -3,31 +3,33 @@
 Workspace root. This repo (`https://github.com/PuyaYavari/Huddle_Root`) holds the product-wide docs and points to the project repos as **git submodules**. Each project has its own CLAUDE.md with the details; this file is the shared context.
 
 ## Goal
-Huddle lets several developers work with **one central Claude agent** on the same codebase without stepping on each other. The agent (the **host**) runs next to the codebase, e.g. on Puya's PC, and runs a discussion-first development process for everyone. Developers connect with a **client**: it shows them the agent's questions, sends their answers back, and runs commands the agent asks for. The host knows which developer answered which question and how questions depend on each other, so unrelated questions (even about the same feature) can be answered by different people in parallel, while related ones wait or go to whoever answered the earlier one. Goal: no colliding answers, no question asked twice, no one working from stale docs (described by the user, 2026-12-29).
+Huddle lets several developers work with **one central Claude agent** on the same codebase without stepping on each other. The agent (the **host**) runs next to the codebase, e.g. on the owner's PC, and runs a discussion-first development process for everyone. Developers connect with a **client**: it shows them the agent's questions, sends their answers back, and runs commands the agent asks for. The host knows which developer answered which question and how questions depend on each other, so unrelated questions (even about the same feature) can be answered by different people in parallel, while related ones wait or go to whoever answered the earlier one. Goal: no colliding answers, no question asked twice, no one working from stale docs (described by the user, 2026-12-29).
 
-Built to be reusable, and maybe shared publicly later. **First user: PuyaCraft** (`D:\Proj\PuyaCraft`), where Puya and Adrian develop together; that need is why Huddle exists.
+Open source (MIT, product 0006). Built for a real team first: the feature logs call that team's codebase "the first project". Guides for people using or contributing to Huddle are in `docs/`.
+
+**Machine-specific notes** (paths, the Tailscale name and address, the people working here, a live hub's setup) go in a `CLAUDE.local.md` next to a CLAUDE.md: git ignores it and Claude Code reads it. The committed files stay generic: no personal or project names (product 0006 decision 6; examples use Alice, Bob, Game, Notes).
 
 **Start here for the state of the product:** `features/README.md` (product features in implementation order, and the **Plan**: what's agreed next and what's unscheduled). Details per project: `<project>/features/`.
 
 ## Projects
 | Folder | What | Stack | Details |
 |---|---|---|---|
-| `host/` | The central agent: Claude, question tracking and dependencies, the record, commands to clients | TypeScript / Node, Claude Agent SDK (intended) | `host/CLAUDE.md` |
-| `client/` | What each developer runs: questions and answers, runs the host's commands | Electron desktop app (TypeScript, React), Windows installer served by the host | `client/CLAUDE.md` |
-| `hub/` | One installation for several projects: accounts, projects and access, a host per project started on demand, one address that forwards to them (product 0004; being discussed, no code yet) | TypeScript / Node (intended) | `hub/CLAUDE.md` |
+| `host/` | The central agent: Claude, question tracking and dependencies, the record, commands to clients | TypeScript / Node, Claude Agent SDK | `host/CLAUDE.md` |
+| `client/` | What each developer runs: questions and answers, runs the host's commands | Electron desktop app (TypeScript, React), Windows installer served by the hub; the phone app (a PWA) from the same code | `client/CLAUDE.md` |
+| `hub/` | One installation for several projects: accounts, devices, projects and access, a host per project started on demand, one address that forwards to them | TypeScript / Node | `hub/CLAUDE.md` |
 
 ## Architecture
-One host per codebase; any number of clients connect to it. Coming with product 0004: a **hub** per machine runs the hosts of several projects as child processes, holds the accounts and access, and is the one address clients connect to. Only the host talks to Claude. Everything else is decided feature by feature, starting with feature 0001.
+One host per codebase; a **hub** per machine runs the hosts of several projects as child processes, holds the accounts, devices and access, and is the one address the apps connect to (over Tailscale). Only the host talks to Claude. Details: `docs/architecture.md`.
 
 VS Code: open `huddle.code-workspace` (multi-root: the root plus one folder per project).
 
 ## Settled decisions
-- **Its own product**, separate from PuyaCraft, so it can be reused and maybe published (user, 2026-12-29).
+- **Its own product**, separate from the first project, so it can be reused and published (user, 2026-12-29).
 - **Name: Huddle** (user, 2026-12-29).
 - **A central agent with clients**, chosen over a lighter git-only scheme (discussion claims and question ids in the docs) (user, 2026-12-29; reason not recorded beyond wanting the agent to know who answered what and how questions connect).
 - **Only the host uses Claude.** Clients are UIs and command runners and need no Claude subscription or credentials (user, 2026-12-29).
 - **Parallel work within a feature:** several people can work on one feature as long as their decisions don't collide; unrelated questions can go to different people (user, 2026-12-29).
-- **Public GitHub repos** (Huddle_Root, huddle_host, huddle_client, huddle_hub): private at first (2026-12-29), made public by Puya; huddle_hub created public on 2027-01-01. License not picked yet.
+- **Open source, MIT licence** (product 0006): public GitHub repos Huddle_Root, huddle_host, huddle_client, huddle_hub, still four repos with submodules. `master` is protected: others change it only through a pull request the owner approves, with CI passing; the owner may push directly. Security reports through GitHub's private vulnerability reporting.
 - **Projects host + client; stack TypeScript / Node** (confirmed in feature 0001). **hub** added on 2027-01-01 as its own repo (product 0004 decision 8).
 
 ## Development process (important: the user's chosen way of working)
@@ -64,15 +66,5 @@ Feature status values: `Discussing` → `Agreed` (ready to build / to break down
 - **Product features** (`features/` in this root repo): the overall capabilities, numbered the same way (the next number when the feature's discussion starts). Each has the goal, what it covers, key product decisions, its sub-features per project (links to the project feature logs) and its future. Product-level discussion results (requirements, use cases, flows, domain rules, risks, open questions) go here too; app-specific details go into the project features after the breakdown. Every project feature belongs to exactly one product feature and links back to it (`**Product feature:**` line). `features/README.md` also holds the **Plan**: agreed next steps in order, and unscheduled items. When work on an item starts, it becomes a sub-feature of an existing product feature or a new numbered one, and leaves the plan. Keep the plan current whenever the user decides something about future work.
 - **Database impact of every feature**: each feature log has a `## Database` section that says exactly how the database changes: tables, columns, constraints, indexes and sequences added, changed or dropped; the migration file(s); data migrations or backfills and what happens to existing rows; whether the migration is backwards-compatible / rollback-safe (if not: back up before deploying); or plainly "No database changes". App features name the backend feature that makes the change. Write it while planning, and correct it after implementing. Once a database exists, keep a schema document (e.g. `<backend>/DATABASE.md`: diagram + table details + migration history) and update it with every migration.
 - **Git (submodules)**: commit inside the project repo first; then commit in this root repo to move the submodule pointer, so the root records which versions belong together. Clone everything with `git clone --recurse-submodules`; after pulling the root, `git submodule update --init`.
-- **Releases**: not set up yet.
-
-## Developers
-**Puya** (GitHub: PuyaYavari)
-- Computer engineering background. Writes in English or Turkish; reply in the language of the message.
-
-**Adrian** develops PuyaCraft with Puya; whether he works on Huddle itself isn't recorded.
-
-## Environment
-- Puya's Windows 11 machine; GitHub CLI (`gh`) logged in as PuyaYavari. C: is nearly full: keep caches and tools on D:.
-- Node.js 26 LTS (installed 2026-12-29 with winget, replacing Node 18; Huddle needs Node 24+ for `node:sqlite`). Shells opened before the install may still find Node 18: put `C:\Program Files\nodejs` first on the PATH or open a new one.
-- Tailscale is installed; this machine's Tailscale IPv4 address was 100.82.74.117 on 2026-12-29 (`tailscale ip -4`).
+- **Releases**: the desktop app and the phone app are published to a hub with `huddle-hub publish-app`; no GitHub releases yet.
+- **Contributions from outside**: see `CONTRIBUTING.md` (a feature starts as an issue to discuss, fixes go straight to a pull request).

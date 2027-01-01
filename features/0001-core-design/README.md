@@ -90,7 +90,7 @@ To be discussed. First concepts: host, client, developer, question, answer, ques
 
 ## Risks
 - **Running commands on developers' machines** for the host is powerful: needs a clear permission model.
-- **Exposing the host** (e.g. Puya's PC) to other developers over the internet: needs authentication and a safe way to connect.
+- **Exposing the host** (e.g. The owner's PC) to other developers over the internet: needs authentication and a safe way to connect.
 - **All Claude usage is billed to the host's account.** A claude.ai subscription login may not be allowed for this use (Agent SDK, serving several developers, maybe published); API key billing is the documented path.
 - **The host machine must be on** for anyone to work (accepted, decision 15).
 - **Using a subscription login against Anthropic's terms** (decision 26): confirm with Anthropic before more people use it or it goes public; switching to an API key is a setting.
@@ -114,4 +114,4 @@ To be decided (the host will need to store questions, answers, dependencies and 
 | client | [0003 Command runner](../../client/features/0003-command-runner/README.md) | Done |
 
 ## Future
-- PuyaCraft as the first user; maybe public later.
+- The first project as the first user; maybe public later.
