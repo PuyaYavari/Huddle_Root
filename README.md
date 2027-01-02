@@ -63,7 +63,7 @@ node dist/cli.js start --owner <your name>
 ```
 The first start prints an invite code for you, the hub owner. Then:
 1. Open `http://<the hub's Tailscale address>:7420/download`, install Huddle, and enter the hub's address and the code.
-2. In **Hub > Projects**, add a project: its folder and a starter `huddle.json`.
+2. In **Hub > Projects**, start a new project by talking it through with its lead, or add an existing one: its folder and a starter `huddle.json`.
 3. In **Hub > Users**, invite your teammates and give them access to the project.
 
 The full walk-through is in [docs/setup.md](docs/setup.md).

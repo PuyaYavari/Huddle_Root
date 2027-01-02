@@ -39,6 +39,7 @@ The host is the only part that talks to Claude. It runs next to the project's co
 - **People and devices**: each person has at most one PC and one phone sign-in, and is connected from one device at a time. Invites and phone pairing codes are single-use.
 - **Projects and access**: a role per person per project (owner or developer). The hub owner manages everything in the app's **Hub** section.
 - **Processes**: the hub starts a project's host when someone opens it, stops it after the idle time, and passes it settings over IPC. It also pauses all agents together when the usage limit is reached.
+- **Starting projects**: the hub creates a new project's folders and repositories from its own templates, with `git` and `gh`, in stored steps that can be retried. The project's host runs the discussion before that, and a fresh lead fills in the documents after it.
 - **Forwarding**: `/p/<id>/ws` and `/p/<id>/git/root` are checked against the person's access, then forwarded to the host with a short-lived signed **pass** (HMAC; name, role, device, whether the person is on the hub machine).
 - **Serving the apps**: the Windows installer and its update files (`/download`, `/app/`) and the phone app (`/m/`). Phones use HTTPS through `tailscale serve`, and the hub sends them notifications with Web Push.
 

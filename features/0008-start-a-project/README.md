@@ -1,6 +1,6 @@
 # 0008 Start a project
 
-**Status:** Agreed (2027-01-02) · **Projects:** host, hub, client
+**Status:** In progress (2027-01-02: built and tested; the real project on the owner's hub is left, product decision 18) · **Projects:** host, hub, client
 
 ## Goal
 Let the hub owner start a brand-new project from the Hub page: give its name, and Huddle sets it up with the right structure and adds it to the hub.
@@ -55,7 +55,7 @@ Let the hub owner start a brand-new project from the Hub page: give its name, an
 None at the product level; each project feature has its own.
 
 ## Edge cases
-- **The folder exists and isn't empty:** refused before anything is made, pointing to "Add a project".
+- **The folder exists and isn't empty:** refused before anything is made, pointing to "Add an existing project".
 - **The name can't be a folder or repository name:** the form suggests a safe version; the display name stays as typed.
 - **gh is missing or not logged in on the hub's computer:** the GitHub checkbox is disabled with the reason; local only still works.
 - **git has no user name or email:** said on the form, before anything is made.

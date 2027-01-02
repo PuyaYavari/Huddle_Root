@@ -63,14 +63,28 @@ The installer isn't signed, so Windows may say "Windows protected your PC" the f
 
 Start Huddle, enter the hub's address and your invite code. You are now the hub owner, and the app shows **Hub** in its sidebar.
 
-## 6. Add a project
-A project is a git repository **with a remote**. The lead pulls, commits and pushes there, after the owner approves the push.
+## 6. Start or add a project
 
-In **Hub > Projects**, choose **Add a project**. Give it a name and its root folder.
+### A new project
+In **Hub > Projects**, choose **Start a project** and give it a name. The app suggests a folder on the hub's computer. Then:
+1. You talk the project through with its lead: what it is, who it's for, and its parts.
+2. The lead shows a setup card. You can change the folder and repository names there; for anything else, tell the lead. **Show the setup** asks for the card at any time.
+3. **Create the project** makes the structure: a root repository with the product's documents, and a submodule for each part (or one repository, if you chose that). Documents only, no code.
+4. The lead writes what you discussed into the documents. The project then opens, and the lead asks about its first feature.
+
+**Create on GitHub** uses the [GitHub command line](https://cli.github.com) (`gh`) on the hub's computer: install it there and run `gh auth login`. Git there also needs your name and email. Without GitHub the project stays on the hub's computer and works fully; **Publish to GitHub** on its card creates the repositories later.
+
+If a step fails, the app says why and lets you try again. Huddle never deletes anything on GitHub.
+
+### An existing project
+It must be a git repository **with a remote**. The lead pulls, commits and pushes there, after the owner approves the push.
+
+In **Hub > Projects**, choose **Add an existing project**. Give it a name and its root folder.
 
 If the folder has no `huddle.json` yet, the hub offers a starter. Edit it to list the commands developers may be asked to run, and save it. [huddle.json](huddle-json.md) explains the fields. Commit it to the repository, so everyone's copy has it.
 
-Each project's card also sets:
+### Each project's settings
+The project's card sets:
 - **Stop after _N_ min idle**, or **Always on**. A stopped project starts again when someone opens it.
 - **Model** and **Effort** for the lead and the builder (empty: the defaults).
 - **Builder**: whether the lead may hand implementation work to a second agent.

@@ -72,7 +72,7 @@ While nothing waits for you, **Questions** shows what is being built instead of 
 
 ## For the hub owner
 **Hub** has four tabs:
-- **Projects**: add a project, start or stop one, idle time, model, effort, builder; whether phones are ready.
+- **Projects**: start a new project (you discuss it with its lead, then Huddle creates it; only you see it until it is ready) or add an existing one, start or stop one, idle time, model, effort, builder; whether phones are ready.
 - **Users**: invite people, see each person's PC and phone, revoke a device or a person.
 - **Access**: who may open which project, and as what.
 - **Activity**: the hub's log of sign-ins, invites and changes.
