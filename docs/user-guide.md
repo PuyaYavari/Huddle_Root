@@ -33,7 +33,7 @@ The lead asks in small batches of related questions. For each question:
 - **Ask someone else** to hand it on to another person;
 - **Ask the lead about this**, when the question is unclear. The lead answers, and may change the question.
 
-**Review** shows all your answers before you send the batch. **Stop here…** sends what you have answered and returns the rest. If you leave a batch unanswered too long (60 minutes by default), it goes to someone else.
+**Review** shows all your answers before you send the batch. **Stop here…** sends what you have answered and returns the rest. If you leave a batch unanswered too long (60 minutes by default), its questions become available to everyone again. You can still get them yourself until someone else takes them, and the answers you had chosen on that device are filled in again.
 
 Questions that build on an earlier answer usually come to the person who gave it. Unrelated questions go to whoever is free, so several people can work on one feature at once.
 

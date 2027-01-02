@@ -45,7 +45,7 @@ The tools the commands need on a developer's machine, with a minimum version. Th
 Versions are written as `">=<version>"`, e.g. `">=17"` or `">=3.13"`.
 
 ### `handOnMinutes`
-Default **60**. A batch of questions that isn't answered within this time is taken back, and its questions are offered to someone else. A question kept for a person who is away is handed on after this time too. Questions addressed to one person by name wait for them instead; only an owner can hand those on.
+Default **60**. A batch of questions that isn't answered within this time is taken back, and its questions are offered to everyone again, including the person who had them. A question kept for a person who is away is handed on after this time too. Questions addressed to one person by name wait for them instead; only an owner can hand those on.
 
 ### `ageLimitMinutes`
 Default **15**. Questions are normally routed to the person already working on that topic. A question that has waited longer than this goes to whoever is free first.
