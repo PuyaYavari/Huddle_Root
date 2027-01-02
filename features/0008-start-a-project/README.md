@@ -1,6 +1,6 @@
 # 0008 Start a project
 
-**Status:** In progress (2027-01-02: built and tested; the real project on the owner's hub is left, product decision 18) · **Projects:** host, hub, client
+**Status:** Done (2027-01-02: the owner started a real project with it, local only; creating repositories on GitHub is tested against a fake `gh` only, not yet with real ones) · **Projects:** host, hub, client
 
 ## Goal
 Let the hub owner start a brand-new project from the Hub page: give its name, and Huddle sets it up with the right structure and adds it to the hub.
