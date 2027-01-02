@@ -137,4 +137,5 @@ Then restart the hub. Projects that are running are stopped and start again when
 - **A project fails to start**: its card in Hub > Projects shows the error. Common causes: the folder isn't a git repository with a remote, or `huddle.json` doesn't parse.
 - **The lead doesn't answer**: check the Claude login on the hub machine (`claude login`), or the API key if `billing` is `apiKey`.
 - **The phone shows "Waiting for Tailscale"**: Tailscale isn't connected on the phone.
+- **The hub's window stops showing new lines** and its title starts with "Select": someone clicked in it, and Windows holds its output. The hub keeps working; press Esc in the window to see the lines.
 - The hub's log is `hub.log` in its data folder.
